@@ -1,0 +1,184 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Pierce–Birkhoff Conjecture in Dimension Two (Mahé 1984) in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization proving the two-dimensional
+    Pierce–Birkhoff conjecture (Mahé 1984): every piecewise-polynomial function f : R^2 -> R
+    defined on a finite closed semi-algebraic cover of R^2 can be written as a finite supremum
+    of finite infima of bivariate polynomials in R[x_1, x_2]. This matches
+    PierceBirkhoff.pierce_birkhoff_conjecture_dim_two from google-deepmind/formal-conjectures
+    verbatim in both namespace and type. The proof combines ultrafilter compactness and
+    vertical-strip gluing (following Efroymson's cylindrical approach and Delzell 2010,
+    Proposition 4.8) with a cylindrical strip decomposition built via irreducible factorization,
+    Gauss's lemma, resultants, and continuous sorted root curves, and proves Mahé's lemma in
+    separating-ideal form (Delzell 2010, Lemma 4.7) by induction on Y-degree via partial
+    derivatives. This repository proves only the two-dimensional positive theorem and does not
+    affect higher dimensions (where the general conjecture was disproved in dimension 30;
+    see PALOMAR-2026-11-27-000027).
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math.AG", "math.AC"]
+  msc2020: ["14P10", "13J30", "12D15"]
+
+sources:
+  - title: "On the Pierce–Birkhoff conjecture"
+    authors:
+      - "Louis Mahé"
+    id: "doi:10.1216/RMJ-1984-14-4-983"
+    type: "paper"
+    location: "https://doi.org/10.1216/RMJ-1984-14-4-983"
+    relationship: "adapts"
+    note: >-
+      First proves the two-dimensional Pierce–Birkhoff conjecture using separation lemmas and
+      semi-algebraic decomposition; Mahé's separation lemma is formalized in separating-ideal
+      form as StripData.claim.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Extension of the two-variable Pierce–Birkhoff conjecture to generalized polynomials"
+    authors:
+      - "Charles N. Delzell"
+    id: "arxiv:1002.0038"
+    type: "paper"
+    location: "https://arxiv.org/abs/1002.0038"
+    relationship: "adapts"
+    note: >-
+      Presents the cylindrical vertical-strip reduction (Proposition 4.8, after Efroymson) and
+      the derivative/Euler-operator induction form of Mahé's lemma (Lemma 4.7, operations
+      (4.0.3)–(4.0.4)) adapted in this Lean 4 proof for ordinary bivariate polynomials.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Pierce–Birkhoff rings"
+    authors:
+      - "James J. Madden"
+    id: "doi:10.1007/BF01199816"
+    type: "paper"
+    location: "https://doi.org/10.1007/BF01199816"
+    relationship: "adapts"
+    note: >-
+      Formulates the local separating-ideal / real-spectrum compactness reduction adapted here
+      via ultrafilters of semi-algebraic sets.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Lattice-ordered rings"
+    authors:
+      - "Garrett Birkhoff"
+      - "Richard S. Pierce"
+    id: "Birkhoff-Pierce-1956"
+    type: "paper"
+    location: "https://en.wikipedia.org/wiki/Pierce%E2%80%93Birkhoff_conjecture"
+    relationship: "background"
+    note: >-
+      Original 1956 paper (An. Acad. Brasil. Ci. 28, 41–69) posing the Pierce–Birkhoff problem.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Lattice-ordered rings and function rings"
+    authors:
+      - "Melvin Henriksen"
+      - "John R. Isbell"
+    id: "doi:10.2140/pjm.1962.12.533"
+    type: "paper"
+    location: "https://doi.org/10.2140/pjm.1962.12.533"
+    relationship: "background"
+    note: >-
+      Gives the modern piecewise-polynomial sup-inf formulation of the Pierce–Birkhoff conjecture.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/PierceBirkhoff.lean"
+    relationship: "builds-on"
+    note: >-
+      The theorem statement PierceBirkhoff.pierce_birkhoff_conjecture_dim_two and supporting
+      definitions (IsSemiAlgebraic, IsPiecewiseMvPolynomial) match
+      google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/32174"
+    relationship: "adapts"
+    note: >-
+      PierceBirkhoffDim2/Proof.lean ports the complete 1,983-line proof submitted in
+      lefttosolve2/open-math-agents PR #32174 (commit 8e92a4e99) from Lean 4.33.1 to Lean 4.35.0-rc2.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000027&version=1"
+    relationship: "independent-of"
+    note: >-
+      Disproves the general Pierce–Birkhoff conjecture in dimension 30; our entry proves the
+      classic positive theorem in dimension 2 (n = 2).
+
+status:
+  scope: >-
+    Proves PierceBirkhoff.pierce_birkhoff_conjecture_dim_two in full without sorry,
+    native_decide, or custom axioms: every piecewise-polynomial function f : (Fin 2 -> R) -> R
+    admits a finite sup-inf representation by polynomials in MvPolynomial (Fin 2) R.
+    Applies only to n = 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra", "claude-fable-5-2", "gemini-4-neon"]
+      framework: "Orca multi-agent orchestration"
+      tool_setup: >-
+        Two-phase multi-model Lean 4 formalization under human direction:
+        Phase 1 (GPT-6.2 Astra) built the ultrafilter compactness reduction, coordinate swap,
+        and vertical-strip gluing (solution_of_plane_strips, 533 lines);
+        Phase 2 (Claude Fable 5.2) constructed the cylindrical strip decomposition (irreducible
+        factorization, Gauss's lemma, resultants, continuous sorted root curves), proved Mahé's
+        lemma in separating-ideal form (StripData.claim), and closed HasStripRepresentations
+        (+1,450 lines); coordination, upstream statement audit, Lean 4.35.0-rc2 packaging, and
+        independent verification by Eonwoo Yoo with Gemini 4 Neon.
+      cost:
+        wall_time: "completed on 2026-11-28"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        Human maintainer coordinated the strip-gluing and Mahé-lemma decomposition, enforced
+        zero-sorry and standard-axiom constraints, audited exact statement correspondence with
+        google-deepmind/formal-conjectures, and ran independent kernel and comparator checks.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by Lean 4,
+    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
+
+fidelity:
+  divergences: >-
+    The supporting definitions (PierceBirkhoff.IsSemiAlgebraic,
+    PierceBirkhoff.IsPiecewiseMvPolynomial) and the theorem declaration
+    PierceBirkhoff.pierce_birkhoff_conjecture_dim_two match google-deepmind/formal-conjectures
+    commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim in both namespace and type.
+    No hypotheses were added, strengthened, or weakened.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
+    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "PierceBirkhoff"
+  statements:
+    - source: "Mahé (1984) / Delzell (2010) / FormalConjectures Wikipedia/PierceBirkhoff.lean"
+      lean: "PierceBirkhoff.pierce_birkhoff_conjecture_dim_two"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact type signature and declaration name of
+        PierceBirkhoff.pierce_birkhoff_conjecture_dim_two from
+        FormalConjectures/Wikipedia/PierceBirkhoff.lean at commit
+        f606af160664c5a10952e9a957b100a1cd45bbeb; proved unconditionally using only
+        [propext, Quot.sound, Classical.choice].
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  from Google DeepMind's Formal Conjectures repository (Apache-2.0).
