@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "Pierce–Birkhoff Conjecture in Dimension Two (Mahé 1984) in Lean 4"
+authors:
+  - family-names: "Yoo"
+    given-names: "Eonwoo"
+    orcid: "https://orcid.org/0009-0007-9145-8904"
+repository-code: "https://github.com/yooeonwoo/pierce-birkhoff-dim2-lean"
+url: "https://github.com/yooeonwoo/pierce-birkhoff-dim2-lean"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-11-29"
+identifiers:
+  - type: url
+    value: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000066&version=1"
+    description: "Palomar registry record PALOMAR-2026-11-28-000066 (version 1)"
+abstract: >-
+  A complete, sorry-free Lean 4 / Mathlib formalization proving the
+  two-dimensional Pierce–Birkhoff conjecture (Mahé 1984): every
+  piecewise-polynomial function f : R^2 -> R defined on a finite closed
+  semi-algebraic cover of R^2 can be written as a finite supremum of finite
+  infima of bivariate polynomials in R[x_1, x_2]. This matches
+  PierceBirkhoff.pierce_birkhoff_conjecture_dim_two from
+  google-deepmind/formal-conjectures verbatim in both namespace and type. The
+  proof combines ultrafilter compactness and vertical-strip gluing (following
+  Efroymson's cylindrical approach and Delzell 2010, Proposition 4.8) with a
+  cylindrical strip decomposition built via irreducible factorization, Gauss's
+  lemma, resultants, and continuous sorted root curves, and proves Mahé's lemma
+  in separating-ideal form (Delzell 2010, Lemma 4.7) by induction on Y-degree
+  via partial derivatives. This repository proves only the two-dimensional
+  positive theorem and does not affect higher dimensions (where the general
+  conjecture was disproved in dimension 30; see PALOMAR-2026-11-27-000027).
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "formalized mathematics"
+  - "Pierce–Birkhoff conjecture"
+  - "real algebraic geometry"

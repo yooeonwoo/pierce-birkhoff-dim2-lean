@@ -1,0 +1,43 @@
+{
+  "title": "Pierce–Birkhoff Conjecture in Dimension Two (Mahé 1984) in Lean 4",
+  "description": "<p>A complete, sorry-free Lean 4 / Mathlib formalization proving the two-dimensional Pierce–Birkhoff conjecture (Mahé 1984): every piecewise-polynomial function f : R^2 -&gt; R defined on a finite closed semi-algebraic cover of R^2 can be written as a finite supremum of finite infima of bivariate polynomials in R[x_1, x_2]. This matches PierceBirkhoff.pierce_birkhoff_conjecture_dim_two from google-deepmind/formal-conjectures verbatim in both namespace and type. The proof combines ultrafilter compactness and vertical-strip gluing (following Efroymson's cylindrical approach and Delzell 2010, Proposition 4.8) with a cylindrical strip decomposition built via irreducible factorization, Gauss's lemma, resultants, and continuous sorted root curves, and proves Mahé's lemma in separating-ideal form (Delzell 2010, Lemma 4.7) by induction on Y-degree via partial derivatives. This repository proves only the two-dimensional positive theorem and does not affect higher dimensions (where the general conjecture was disproved in dimension 30; see PALOMAR-2026-11-27-000027).</p>\n<p>Palomar registry record: <a href=\"https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000066&amp;version=1\">PALOMAR-2026-11-28-000066</a> (version 1), registered at source commit <code>2d8ba71f1d4f16a9fc78880066dce7bba3a8ee65</code>. Release v1.0.0 adds only the citation metadata files (.zenodo.json, CITATION.cff) on top of that commit; the Lean sources are unchanged.</p>\n<p>Classification: arXiv math.AG, math.AC; MSC2020 14P10, 13J30, 12D15.</p>\n<p>Sources: Louis Mahé, “On the Pierce–Birkhoff conjecture” (https://doi.org/10.1216/RMJ-1984-14-4-983) [adapted]; Charles N. Delzell, “Extension of the two-variable Pierce–Birkhoff conjecture to generalized polynomials” (https://arxiv.org/abs/1002.0038) [adapted]; James J. Madden, “Pierce–Birkhoff rings” (https://doi.org/10.1007/BF01199816) [adapted]; Garrett Birkhoff, Richard S. Pierce, “Lattice-ordered rings” [background]; Melvin Henriksen, John R. Isbell, “Lattice-ordered rings and function rings” (https://doi.org/10.2140/pjm.1962.12.533) [background].</p>\n<p>Developed with AI assistance under human direction; models, tooling and contributor roles are documented in the automation section of formalization.yaml and in the README.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Yoo, Eonwoo",
+      "orcid": "0009-0007-9145-8904"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "formalized mathematics",
+    "Pierce–Birkhoff conjecture",
+    "real algebraic geometry"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.1216/RMJ-1984-14-4-983",
+      "relation": "isDerivedFrom"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1002.0038",
+      "relation": "isDerivedFrom"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF01199816",
+      "relation": "isDerivedFrom"
+    },
+    {
+      "identifier": "https://doi.org/10.2140/pjm.1962.12.533",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000066&version=1",
+      "relation": "isDescribedBy"
+    }
+  ]
+}
