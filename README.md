@@ -1,5 +1,7 @@
 # Pierce–Birkhoff Conjecture in Dimension Two (Lean 4)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24642434.svg)](https://doi.org/10.5281/zenodo.24642434)
+
 A complete, sorry-free Lean 4 / Mathlib formalization proving the **two-dimensional Pierce–Birkhoff conjecture (Mahé 1984)**:
 
 > Every piecewise-polynomial function $f : \mathbb{R}^2 \to \mathbb{R}$ defined on a finite closed semi-algebraic cover of $\mathbb{R}^2$ can be expressed as a finite supremum of finite infima of bivariate polynomials in $\mathbb{R}[x_1, x_2]$:

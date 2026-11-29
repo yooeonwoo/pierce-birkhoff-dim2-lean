@@ -10,8 +10,12 @@ repository-code: "https://github.com/yooeonwoo/pierce-birkhoff-dim2-lean"
 url: "https://github.com/yooeonwoo/pierce-birkhoff-dim2-lean"
 license: Apache-2.0
 version: "1.0.0"
+doi: "10.5281/zenodo.24642435"
 date-released: "2026-11-29"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24642434"
+    description: "Zenodo concept DOI (all versions)"
   - type: url
     value: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000066&version=1"
     description: "Palomar registry record PALOMAR-2026-11-28-000066 (version 1)"
